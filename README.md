@@ -12,4 +12,4 @@
 
 视频采用 H.264 编码，保留各自的原始音轨，第三段含配乐。片段记录单次实机演示，未统计连续步行时长或起身成功率。
 
-本仓库公开演示视频，不含控制程序、训练权重和硬件工程。技术交流可通过 [GitHub Issues](https://github.com/goyuyu91-jpg/microduck-showcase/issues) 联系。
+本仓库公开演示视频和[仿真训练截图](covers/simulation.png)，不含控制程序、训练权重和硬件工程。技术交流可通过 [GitHub Issues](https://github.com/goyuyu91-jpg/microduck-showcase/issues) 联系。

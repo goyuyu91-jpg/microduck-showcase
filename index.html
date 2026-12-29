@@ -46,9 +46,9 @@ figcaption p{font-size:15px;line-height:1.8;margin:0 0 18px}
 .links button{min-height:32px}.links button:hover{text-decoration:underline;text-underline-offset:4px}
 .links time{font:600 13px var(--mono);margin-right:5px}
 .links a{margin-left:auto;color:var(--muted);font-weight:500}
-#rise{display:grid;grid-column:1/-1;grid-template-columns:calc(50% - 12px) 1fr;align-items:center}
-#rise .cover{aspect-ratio:16/9;height:100%}
-#rise figcaption{padding:24px 32px}
+#simulation .cover:after{display:none}
+#simulation img{object-fit:contain}
+#simulation .links a{margin:0;color:var(--blue);font-weight:600;line-height:32px}
 footer{font-size:14px;color:var(--muted);padding:22px 0 34px}
 dialog{padding:0;max-width:min(94vw,1080px);max-height:96dvh;color:white;background:#0e172c;border:none;border-radius:14px}
 dialog::backdrop{background:#08152cd9}
@@ -59,13 +59,12 @@ dialog[open]{width:min(94vw,46dvh)}
 dialog.wide[open]{width:min(94vw,140dvh,1080px)}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:920px){
- main{width:92%}.gallery{gap:16px}figcaption,#rise figcaption{padding:18px}
- .links{gap:8px 12px}h2{font-size:21px}#rise{grid-template-columns:50% 1fr}
- #rise .cover{height:auto;align-self:center}
+ main{width:92%}.gallery{gap:16px}figcaption{padding:18px}
+ .links{gap:8px 12px}h2{font-size:21px}
 }
 @media(max-width:760px){
- main{width:min(92%,540px)}.gallery,#rise{display:flex;flex-direction:column}.intro{margin:24px 0 20px}
- .intro p{font-size:15px}.cover{aspect-ratio:1.35}#rise .cover{aspect-ratio:16/9}
+ main{width:min(92%,540px)}.gallery{display:flex;flex-direction:column}.intro{margin:24px 0 20px}
+ .intro p{font-size:15px}.cover{aspect-ratio:1.35}#rise .cover,#simulation .cover{aspect-ratio:16/9}
  figcaption{width:100%}nav{font-size:14px;padding:14px 0}.links{font-size:13px}
  h1{font-size:clamp(25px,7.9vw,34px)}footer{font-size:13px}.links time{font-size:12px}
 }
@@ -77,9 +76,9 @@ body:has(dialog[open]){overflow:hidden}
 <nav><a href="https://goyuyu91-jpg.github.io/#microduck">← 卫纯勇的作品集</a><a href="https://github.com/goyuyu91-jpg/microduck-showcase">GitHub 仓库 ↗</a></nav>
 <header class="intro">
  <h1>MicroDuck <span>实机演示</span></h1>
- <p>我们复刻了 XGO-Duck 双足机器人。我负责运动控制，参与策略训练、仿真验证和整机联调。</p>
+ <p>我负责运动控制，参与强化学习策略训练、仿真验证和实机调试。</p>
 </header>
-<section class="gallery" aria-label="实机视频">
+<section class="gallery" aria-label="实机视频与仿真训练截图">
  <figure id="walk" data-label="高达样机 · 翻滚与自主叼取">
   <button type="button" class="cover" data-start="0" aria-label="播放高达样机 · 翻滚与自主叼取">
    <img src="covers/walk.jpg" alt="">
@@ -126,6 +125,17 @@ body:has(dialog[open]){overflow:hidden}
     <button type="button" data-start="18"><time datetime="PT18S">00:18</time>姿态调整</button>
     <a href="videos/rise.mp4" download aria-label="下载初号机调试 MP4">下载 MP4 ↓</a>
    </div>
+  </figcaption>
+ </figure>
+ <figure id="simulation">
+  <a class="cover" href="covers/simulation.png" target="_blank" rel="noopener" aria-label="查看仿真训练原图">
+   <img src="covers/simulation.png" alt="仿真环境中的鸭形双足机器人" width="383" height="224">
+  </a>
+  <figcaption>
+   <div class="meta"><b>04</b>训练截图</div>
+   <h2>步行策略仿真训练</h2>
+   <p>我们在 MuJoCo 中训练双足行走策略，观察机器人迈步时能否保持平衡、跟上给定速度。</p>
+   <div class="links"><a href="covers/simulation.png" target="_blank" rel="noopener">查看原图 ↗</a></div>
   </figcaption>
  </figure>
 </section>
