@@ -2,22 +2,160 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>MicroDuck 实机演示 · 卫纯勇</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fe;color:#101d38;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1100px;width:90%;margin:auto;padding:26px 0 50px}nav{display:flex;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #d6e1f9}a{color:#174ece;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}h1{font-size:clamp(26px,4.4vw,46px);letter-spacing:-.035em;line-height:1.25;margin:36px 0 10px}p{margin:0;color:#4f607b}section{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:18px;margin:30px 0;align-items:start}figure{margin:0;padding:10px;background:white;border:1px solid #dde5f6;border-radius:15px}video{width:100%;height:auto;display:block;border-radius:9px;background:#101d38}figcaption{padding:12px 6px 6px}strong{font-size:18px}small{display:block;color:#174ece;font:600 13px/2 ui-monospace,monospace}figcaption p{font-size:15px;margin:5px 0 8px}figcaption a{font-size:14px}footer{border-top:1px solid #d6e1f9;padding-top:18px;font-size:14px;color:#4f607b}@media(max-width:850px){section{grid-template-columns:1fr 1fr}figure:last-child{grid-column:1/-1}}@media(max-width:560px){section{display:block}figure{margin-bottom:16px}video{max-height:64vh}nav{font-size:14px}}
+:root{--blue:#2055e8;--navy:#101d38;--muted:#51617b;--line:#dae3f2;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fd;color:var(--navy);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100% - 64px,1016px);margin:auto}
+a,button{font:inherit;color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #ffac39;outline-offset:3px}
+button{background:transparent;border:0;padding:0}
+nav,footer,.meta,.links,dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{border-bottom:1px solid var(--line);padding:19px 0;font-size:15px;font-weight:600}
+nav a{color:var(--navy)}
+nav a:hover{color:var(--blue)}
+.intro{margin:36px 0 28px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.25;letter-spacing:-.04em}
+h1 span{color:var(--blue)}
+p{color:var(--muted)}
+.intro p{margin-top:10px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{display:flex;flex-direction:column;background:white;border-radius:18px;box-shadow:0 4px 16px #14357006;border:1px solid var(--line);overflow:hidden}
+.cover{display:block;position:relative;overflow:hidden;background:#152034;isolation:isolate;aspect-ratio:1.58;width:100%}
+.cover img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 52%}
+#turn img{object-position:50% 55%}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#05132769)}
+.cover:focus-visible{outline-offset:-4px}
+.play,.duration{display:grid;place-items:center;position:absolute;bottom:16px;z-index:1}
+.play{width:44px;height:44px;left:18px;background:white;border-radius:50%;box-shadow:0 1px 10px #0f204c22}
+.play:before{content:"";border-block:7px solid transparent;border-left:11px solid currentColor;margin-left:3px}
+.cover:hover .play,.cover:focus-visible .play{color:white;background:var(--blue)}
+.duration{right:18px;padding:5px 8px;background:#0b142ac9;border-radius:5px;font:600 14px var(--mono);color:white}
+figcaption{display:flex;flex-direction:column;flex:1;padding:21px 24px 22px}
+.meta{font-size:14px;color:var(--blue);font-weight:600;justify-content:flex-start;gap:10px}
+.meta b{font:600 14px var(--mono)}
+.meta b:after{content:"";display:inline-block;width:24px;height:1px;background:currentColor;margin:0 0 4px 10px}
+h2{font-size:24px;margin:6px 0;line-height:1.4;letter-spacing:-.02em}
+figcaption p{font-size:15px;line-height:1.8;margin:0 0 18px}
+.links{border-top:1px solid #e5ebf4;margin-top:auto;padding-top:15px;justify-content:flex-start;flex-wrap:wrap;font-size:14px;font-weight:600;gap:8px 16px}
+.links button{min-height:32px}.links button:hover{text-decoration:underline;text-underline-offset:4px}
+.links time{font:600 13px var(--mono);margin-right:5px}
+.links a{margin-left:auto;color:var(--muted);font-weight:500}
+#rise{display:grid;grid-column:1/-1;grid-template-columns:calc(50% - 12px) 1fr;align-items:center}
+#rise .cover{aspect-ratio:16/9;height:100%}
+#rise figcaption{padding:24px 32px}
+footer{font-size:14px;color:var(--muted);padding:22px 0 34px}
+dialog{padding:0;max-width:min(94vw,1080px);max-height:96dvh;color:white;background:#0e172c;border:none;border-radius:14px}
+dialog::backdrop{background:#08152cd9}
+dialog header{padding:9px 12px 9px 18px;font-size:15px;font-weight:600}
+dialog button{color:white;background:#ffffff20;border-radius:50%;width:36px;height:36px;font:24px/1 system-ui}
+video{display:block;max-height:calc(94dvh - 56px);max-width:100%;background:#000;width:100%}
+dialog[open]{width:min(94vw,46dvh)}
+dialog.wide[open]{width:min(94vw,140dvh,1080px)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:920px){
+ main{width:92%}.gallery{gap:16px}figcaption,#rise figcaption{padding:18px}
+ .links{gap:8px 12px}h2{font-size:21px}#rise{grid-template-columns:50% 1fr}
+ #rise .cover{height:auto;align-self:center}
+}
+@media(max-width:760px){
+ main{width:min(92%,540px)}.gallery,#rise{display:flex;flex-direction:column}.intro{margin:24px 0 20px}
+ .intro p{font-size:15px}.cover{aspect-ratio:1.35}#rise .cover{aspect-ratio:16/9}
+ figcaption{width:100%}nav{font-size:14px;padding:14px 0}.links{font-size:13px}
+ h1{font-size:clamp(25px,7.9vw,34px)}footer{font-size:13px}.links time{font-size:12px}
+}
+@media(max-width:370px){.links a{margin-left:0}}
 </style>
 </head>
-<body><main>
-<nav><a href="https://goyuyu91-jpg.github.io/#microduck">← 卫纯勇的作品集</a><a href="https://github.com/goyuyu91-jpg/microduck-showcase">GitHub ↗</a></nav>
-<h1>MicroDuck 实机演示</h1>
-<p>我们复刻了 XGO-Duck 双足机器人。我负责运动控制，参与策略训练、仿真验证和整机联调。</p>
-<section aria-label="实机视频">
-<figure id="walk"><video controls playsinline preload="metadata" src="videos/walk.mp4#t=0.2" aria-label="白红样机 · 行走"></video><figcaption><small>01 &nbsp; / &nbsp; 01:19</small><strong>白红样机 · 行走</strong><p>从正面看双脚交替落地时，机身怎样左右摆动。</p><a href="videos/walk.mp4" download>下载 MP4 ↓</a></figcaption></figure>
-<figure id="turn"><video controls playsinline preload="metadata" src="videos/turn.mp4#t=0.2" aria-label="白红样机 · 转向"></video><figcaption><small>02 &nbsp; / &nbsp; 00:29</small><strong>白红样机 · 转向</strong><p>从上方看每次折返时，双脚的落点和身体朝向怎样变化。</p><a href="videos/turn.mp4" download>下载 MP4 ↓</a></figcaption></figure>
-<figure id="rise"><video controls playsinline preload="metadata" src="videos/rise.mp4#t=0.2" aria-label="灰绿样机 · 起身"></video><figcaption><small>03 &nbsp; / &nbsp; 00:37</small><strong>灰绿样机 · 起身</strong><p>在地毯上从倒地到站立，观察腿部伸展与机身姿态的变化。</p><a href="videos/rise.mp4" download>下载 MP4 ↓</a></figcaption></figure>
+<body>
+<main>
+<nav><a href="https://goyuyu91-jpg.github.io/#microduck">← 卫纯勇的作品集</a><a href="https://github.com/goyuyu91-jpg/microduck-showcase">GitHub 仓库 ↗</a></nav>
+<header class="intro">
+ <h1>MicroDuck <span>实机演示</span></h1>
+ <p>我们复刻了 XGO-Duck 双足机器人。我负责运动控制，参与策略训练、仿真验证和整机联调。</p>
+</header>
+<section class="gallery" aria-label="实机视频">
+ <figure id="walk" data-label="高达样机 · 翻滚与自主叼取">
+  <button type="button" class="cover" data-start="0" aria-label="播放高达样机 · 翻滚与自主叼取">
+   <img src="covers/walk.jpg" alt="">
+   <span class="play"></span><span class="duration">01:19</span>
+  </button>
+  <figcaption>
+   <div class="meta"><b>01</b>高达样机</div>
+   <h2>翻滚与自主叼取</h2>
+   <p>高达样机连续翻滚后重新站稳。靠近纸巾时，它会调整朝向，俯身把纸巾叼起来。</p>
+   <div class="links">
+    <button type="button" data-start="3"><time datetime="PT3S">00:03</time>翻滚</button>
+    <button type="button" data-start="54"><time datetime="PT54S">00:54</time>自主叼取</button>
+    <a href="videos/walk.mp4" download aria-label="下载翻滚与自主叼取 MP4">下载 MP4 ↓</a>
+   </div>
+  </figcaption>
+ </figure>
+ <figure id="turn" data-label="高达样机 · 轮滑演示">
+  <button type="button" class="cover" data-start="0" aria-label="播放高达样机 · 轮滑演示">
+   <img src="covers/turn.jpg" alt="">
+   <span class="play"></span><span class="duration">00:29</span>
+  </button>
+  <figcaption>
+   <div class="meta"><b>02</b>高达样机</div>
+   <h2>轮滑演示</h2>
+   <p>装上轮滑组件后，高达样机在木地板上来回滑行。俯视镜头记录了它转弯和折返时双脚的配合。</p>
+   <div class="links">
+    <button type="button" data-start="0"><time datetime="PT0S">00:00</time>轮滑</button>
+    <button type="button" data-start="10"><time datetime="PT10S">00:10</time>折返</button>
+    <a href="videos/turn.mp4" download aria-label="下载轮滑演示 MP4">下载 MP4 ↓</a>
+   </div>
+  </figcaption>
+ </figure>
+ <figure id="rise" data-label="灰绿样机 · 初号机调试">
+  <button type="button" class="cover" data-start="0" aria-label="播放灰绿样机 · 初号机调试">
+   <img src="covers/rise.jpg" alt="">
+   <span class="play"></span><span class="duration">00:37</span>
+  </button>
+  <figcaption>
+   <div class="meta"><b>03</b>灰绿样机</div>
+   <h2>初号机调试</h2>
+   <p>初号机从地毯上翻身站起，随后左右摆动、向前俯身，再恢复直立。</p>
+   <div class="links">
+    <button type="button" data-start="0"><time datetime="PT0S">00:00</time>起身</button>
+    <button type="button" data-start="18"><time datetime="PT18S">00:18</time>姿态调整</button>
+    <a href="videos/rise.mp4" download aria-label="下载初号机调试 MP4">下载 MP4 ↓</a>
+   </div>
+  </figcaption>
+ </figure>
 </section>
-<footer>三段视频保留原始音轨，第三段含配乐。点击播放即可收听。</footer>
+<footer>三段视频均保留原始音轨，初号机调试片段含配乐。</footer>
 </main>
-<script>for(const v of document.querySelectorAll("video"))v.addEventListener("play",()=>{for(const other of document.querySelectorAll("video"))if(other!==v)other.pause()})</script>
-</body></html>
+<dialog aria-labelledby="title">
+ <header><span id="title"></span><button type="button" aria-label="关闭视频">×</button></header>
+ <video controls playsinline preload="metadata"></video>
+</dialog>
+<script>
+const player = document.querySelector('dialog');
+const video = player.querySelector('video');
+document.querySelectorAll('[data-start]').forEach(control => {
+  control.addEventListener('click', () => {
+    const item = control.closest('figure');
+    const url = item.querySelector('[download]').href;
+    if (!player.showModal) { location.href = url; return; }
+    player.classList.toggle('wide', item.id === 'rise');
+    player.querySelector('#title').textContent = item.dataset.label;
+    video.setAttribute('aria-label',item.dataset.label);
+    video.poster = item.querySelector('img').src;
+    if (video.src !== url) video.src = url;
+    video.currentTime = Number(control.dataset.start);
+    player.showModal();
+    video.play().catch(() => { /* Native playback controls remain available. */ });
+  });
+});
+player.querySelector('button').onclick = () => player.close();
+player.addEventListener('click', e => { if (e.target === player) player.close(); });
+player.addEventListener('close', () => video.pause());
+</script>
+</body>
+</html>
