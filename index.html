@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroDuck 实机演示 · 卫纯勇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fe;color:#101d38;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1100px;width:90%;margin:auto;padding:26px 0 50px}nav{display:flex;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #d6e1f9}a{color:#174ece;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}h1{font-size:clamp(26px,4.4vw,46px);letter-spacing:-.035em;line-height:1.25;margin:36px 0 10px}p{margin:0;color:#4f607b}section{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:18px;margin:30px 0;align-items:start}figure{margin:0;padding:10px;background:white;border:1px solid #dde5f6;border-radius:15px}video{width:100%;height:auto;display:block;border-radius:9px;background:#101d38}figcaption{padding:12px 6px 6px}strong{font-size:18px}small{display:block;color:#174ece;font:600 13px/2 ui-monospace,monospace}figcaption p{font-size:15px;margin:5px 0 8px}figcaption a{font-size:14px}footer{border-top:1px solid #d6e1f9;padding-top:18px;font-size:14px;color:#4f607b}@media(max-width:850px){section{grid-template-columns:1fr 1fr}figure:last-child{grid-column:1/-1}}@media(max-width:560px){section{display:block}figure{margin-bottom:16px}video{max-height:64vh}nav{font-size:14px}}
+</style>
+</head>
+<body><main>
+<nav><a href="https://goyuyu91-jpg.github.io/#microduck">← 卫纯勇的作品集</a><a href="https://github.com/goyuyu91-jpg/microduck-showcase">GitHub ↗</a></nav>
+<h1>MicroDuck 实机演示</h1>
+<p>我们复刻了 XGO-Duck 双足机器人。我负责运动控制，参与策略训练、仿真验证和整机联调。</p>
+<section aria-label="实机视频">
+<figure id="walk"><video controls playsinline preload="metadata" src="videos/walk.mp4#t=0.2" aria-label="白红样机 · 行走"></video><figcaption><small>01 &nbsp; / &nbsp; 01:19</small><strong>白红样机 · 行走</strong><p>从正面看双脚交替落地时，机身怎样左右摆动。</p><a href="videos/walk.mp4" download>下载 MP4 ↓</a></figcaption></figure>
+<figure id="turn"><video controls playsinline preload="metadata" src="videos/turn.mp4#t=0.2" aria-label="白红样机 · 转向"></video><figcaption><small>02 &nbsp; / &nbsp; 00:29</small><strong>白红样机 · 转向</strong><p>从上方看每次折返时，双脚的落点和身体朝向怎样变化。</p><a href="videos/turn.mp4" download>下载 MP4 ↓</a></figcaption></figure>
+<figure id="rise"><video controls playsinline preload="metadata" src="videos/rise.mp4#t=0.2" aria-label="灰绿样机 · 起身"></video><figcaption><small>03 &nbsp; / &nbsp; 00:37</small><strong>灰绿样机 · 起身</strong><p>在地毯上从倒地到站立，观察腿部伸展与机身姿态的变化。</p><a href="videos/rise.mp4" download>下载 MP4 ↓</a></figcaption></figure>
+</section>
+<footer>三段视频保留原始音轨，第三段含配乐。点击播放即可收听。</footer>
+</main>
+<script>for(const v of document.querySelectorAll("video"))v.addEventListener("play",()=>{for(const other of document.querySelectorAll("video"))if(other!==v)other.pause()})</script>
+</body></html>
